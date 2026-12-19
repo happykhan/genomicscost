@@ -2,6 +2,66 @@ import { test, expect } from '@playwright/test'
 import XLSX from 'xlsx'
 import { readFile } from 'node:fs/promises'
 
+test('invalid JSON structures preserve the draft; reimporting a checkpoint creates an independent copy', async ({ page }) => {
+  await page.goto('/wizard/1')
+  await page.getByLabel('Project name').fill('Original')
+  await page.getByRole('button', { name: 'Save project' }).click()
+  const saved = await page.evaluate(() => JSON.parse(localStorage['genomicscost-projects'])[0])
+  await page.getByLabel('Project name').fill('Unsaved work')
+  await page.getByRole('button', { name: /^8 / }).click()
+  const input = page.locator('input[accept=".json"]')
+  const upload = (data: unknown) => input.setInputFiles({
+    name: 'project.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(data)),
+  })
+  await upload({ ...saved, personnel: null })
+  await expect(page.getByText(/Could not read file/)).toBeVisible()
+  await expect(page.getByText(/Draft stored in this tab/)).toBeVisible()
+  expect(await page.evaluate(() => JSON.parse(sessionStorage['genomicscost-tab-draft']).name)).toBe('Unsaved work')
+  page.once('dialog', dialog => dialog.accept())
+  await upload(saved)
+  await expect(page.getByLabel('Project name')).toHaveValue('Copy of Original')
+  await page.getByRole('button', { name: 'Save project' }).click()
+  const ids = await page.evaluate(() => JSON.parse(localStorage['genomicscost-projects']).map((p: { id: string }) => p.id))
+  expect(new Set(ids).size).toBe(2)
+})
+
+test('CSV and Excel retain the recorded age even beyond equipment lifespan', async ({ page }) => {
+  await page.goto('/wizard/1')
+  await page.getByRole('button', { name: 'Save project' }).click()
+  const saved = await page.evaluate(() => JSON.parse(localStorage['genomicscost-projects'])[0])
+  Object.assign(saved.equipment[0], { name: 'Existing asset', ageYears: 14, lifespanYears: 10, status: 'have' })
+  await page.goto('/')
+  await page.locator('input[accept=".json"]').setInputFiles({
+    name: 'project.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(saved)),
+  })
+  await page.getByRole('button', { name: /^8 / }).click()
+  const csv = page.waitForEvent('download')
+  await page.getByTestId('csv-btn').click()
+  expect(await readFile(await (await csv).path(), 'utf8')).toMatch(/Existing asset,.*?,10,14,/)
+  const excel = page.waitForEvent('download')
+  await page.getByRole('button', { name: /Export Excel/i }).click()
+  const wb = XLSX.read(await readFile(await (await excel).path()))
+  expect(wb.Sheets.Equipment.G2.v).toBe(14)
+})
+
+test('mobile comparison is keyboard accessible with long translated names', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 })
+  await page.goto('/fr')
+  await page.getByRole('button', { name: /Démarrer/ }).click()
+  await page.getByLabel('Nom du projet').fill('Évaluation'.repeat(12))
+  await page.getByRole('button', { name: /Enregistrer/ }).first().click()
+  await page.goto('/')
+  await page.getByRole('button', { name: /^Dupliquer:/ }).click()
+  await page.getByRole('button', { name: /Enregistrer/ }).first().click()
+  await page.goto('/')
+  await page.getByText(/Comparer les estimations/).click()
+  const comparison = page.getByRole('region', { name: /Comparer les estimations/ })
+  await comparison.focus()
+  await expect(comparison).toBeFocused()
+  await expect(comparison.locator('tbody tr')).toHaveCount(2)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
+})
+
 // Exercise the actual import and downloadable checkpoint, not a synthetic share URL.
 test('WHO workbook import survives save, reload and JSON export', async ({ page }) => {
   await page.goto('/')
@@ -24,6 +84,7 @@ test('WHO workbook import survives save, reload and JSON export', async ({ page 
   expect(data.equipment[0].name).toBe('Illumina MiSeq')
   await page.getByRole('button', { name: /^8 / }).click()
   await expect(page).toHaveURL('/wizard/8')
+  await expect(page.getByText(/instead of using Annex 3/)).toBeVisible()
   await expect(page.getByRole('status')).toContainText('Draft estimate')
   await expect(page.getByTestId('csv-btn')).toBeVisible()
   const csvPending = page.waitForEvent('download')

@@ -55,11 +55,6 @@ export default function Step8() {
   }))
   const workflowTotal = workflowRows.reduce((s, r) => s + r.value, 0)
 
-  function handleSave() {
-    saveProject()
-    toast.success(t('toast_project_saved'))
-  }
-
   function handlePrint() {
     window.print()
   }
@@ -143,7 +138,7 @@ export default function Step8() {
       const maintenanceRate = (project.maintenancePct ?? 15) / 100
       for (const e of project.equipment) {
         const lifespan = Math.max(1, e.lifespanYears ?? 5)
-        const age = Math.max(0, Math.min(e.ageYears ?? 0, lifespan - 1))
+        const age = e.ageYears ?? 0
         const remainingLife = lifespan
         const totalCost = (e.unitCostUsd ?? 0) * (e.quantity ?? 1)
         const pctSeq = (e.pctSequencing ?? 100) / 100
@@ -278,7 +273,7 @@ export default function Step8() {
     ]
     for (const e of project.equipment) {
       const lifespan = Math.max(1, e.lifespanYears ?? 5)
-      const age = Math.max(0, Math.min(e.ageYears ?? 0, lifespan - 1))
+      const age = e.ageYears ?? 0
       const remainingLife = lifespan
       const totalCost = (e.unitCostUsd ?? 0) * (e.quantity ?? 1)
       const pctSeq = (e.pctSequencing ?? 100) / 100
@@ -424,13 +419,14 @@ export default function Step8() {
       try {
         const raw = JSON.parse(ev.target?.result as string)
         // Apply same migration logic as the context uses for loaded projects
-        loadProjectFromData(raw)
+        if (!loadProjectFromData(raw)) return
         toast.success(t('toast_project_loaded', { name: raw.name || 'project' }))
         navigate('/wizard/1')
       } catch {
         toast.error(t('toast_project_load_error'))
       }
     }
+    reader.onerror = () => toast.error(t('toast_project_load_error'))
     reader.readAsText(file)
     e.target.value = ''
   }
@@ -438,6 +434,15 @@ export default function Step8() {
   return (
     <div className="gx-print-region">
       {project.sequencers.some(seq => seq.enabled && (!seq.reagentKitPrice || !seq.libPrepCostPerSample)) && <p role="status" className="card p-3 mb-4 text-sm">{t('note_partial_estimate')}</p>}
+      {project.equipment.some(item => item.status !== 'skip' && !item.unitCostUsd) && (
+        <p role="note" className="mb-3 text-sm">{t('equipment_review')}</p>
+      )}
+      <details className="mb-4 text-sm print:hidden">
+        <summary className="cursor-pointer font-medium">{t('cost_method')}</summary>
+        <p className="mt-2 max-w-prose">{t('cost_basis')}</p>
+        <p className="mt-2 max-w-prose">{t('cost_allocation')}</p>
+      </details>
+      {project.importedFromWho && <p role="note" className="mb-4 text-sm max-w-prose">{t('workbook_rules')}</p>}
       {/* Screen header */}
       <div className="no-print">
         <div className="flex items-start justify-between mb-1 flex-wrap gap-3">
@@ -1220,7 +1225,7 @@ export default function Step8() {
       {/* Action buttons */}
       <div className="flex flex-wrap gap-3 mt-4">
         <button
-          onClick={handleSave}
+          onClick={saveProject}
           className="px-5 py-2 rounded text-sm font-semibold"
           style={{ background: 'var(--gx-accent)', color: 'var(--gx-bg)', border: 'none', cursor: 'pointer' }}
         >

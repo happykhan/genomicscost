@@ -32,6 +32,21 @@ it('matches actual workbook equipment and bioinformatics straight-line annual co
   const wb = XLSX.readFile('reference/fixtures/GCTv2_DEMO_COMPLETED.xlsx')
   const project = { ...createDefaultProject(), ...parseGctWorkbook(wb) }
   const costs = calculateCosts(project)
+  const results = wb.Sheets['Results - USD']
+  expect(costs.bioinformatics).toBeCloseTo(results.D14.v, 6)
+  expect(costs.facility + costs.transport).toBeCloseTo(results.D16.v, 6)
+  expect(costs.qms).toBeCloseTo(results.D17.v, 6)
+  // Reconcile the known differences explicitly; neither is a rounding error.
+  const reagents = costs.sequencingReagents + costs.libraryPrep + costs.consumables + costs.incidentals
+  const personnel = costs.personnel + costs.training + costs.adminCost
+  const supplies = wb.Sheets['Reagents and consumables']
+  expect(reagents - costs.incidentals).toBeCloseTo(supplies.I110.v + supplies.I111.v, 6)
+  expect(costs.incidentals - supplies.I112.v).toBeCloseTo(-2270.54888, 6)
+  expect(costs.adminCost - wb.Sheets['Personnel and training'].C41.v).toBeCloseTo(500, 6)
+  expect(reagents - results.D12.v).toBeCloseTo(-2270.54888, 6)
+  expect(personnel - results.D15.v).toBeCloseTo(500, 6)
+  expect(costs.total - results.D18.v).toBeCloseTo(-1770.54888, 6)
+  expect(costs.costPerSample - results.C18.v).toBeCloseTo(-1770.54888 / 800, 6)
   expect(costs.equipment).toBeCloseTo(wb.Sheets['Results - USD'].D13.v, 6)
   expect(costs.bioinformaticsInhouse).toBeCloseTo(3183.6, 6)
   expect(costs.bioinformaticsCloud).toBeCloseTo(156.25, 6)

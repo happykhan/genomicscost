@@ -4,8 +4,11 @@ import { calculateCosts } from '../lib/calculations'
 import { createDefaultProject, createDefaultCloudItems, createDefaultInhouseItems, createDefaultEquipment, buildFilteredConsumables, isConsumablesAtDefaults } from '../lib/defaults'
 import { getEffectiveCatalogue } from '../lib/catalogue'
 import LZString from 'lz-string'
+import { useTranslation } from 'react-i18next'
+import toast from 'react-hot-toast'
 
 const STORAGE_KEY = 'genomicscost-projects'
+const DRAFT_KEY = 'genomicscost-tab-draft'
 
 interface ProjectContextValue {
   project: Project
@@ -14,10 +17,14 @@ interface ProjectContextValue {
   costs: CostBreakdown
   savedProjects: Project[]
   saveProject: () => void
-  loadProject: (id: string) => void
-  loadProjectFromData: (data: unknown) => void
+  dirty: boolean
+  saveFailed: boolean
+  draftReady: boolean
+  savedAt?: number
+  loadProject: (id: string, duplicate?: boolean) => boolean
+  loadProjectFromData: (data: unknown) => boolean
   deleteProject: (id: string) => void
-  newProject: () => void
+  newProject: () => boolean
 }
 
 const ProjectContext = createContext<ProjectContextValue | null>(null)
@@ -25,6 +32,17 @@ const ProjectContext = createContext<ProjectContextValue | null>(null)
 // ── Migration: handle old saved projects ────────────────────────────────────
 function migrateProject(raw: unknown): Project {
   const p = raw as Record<string, unknown>
+  // Reject unrelated files before migration can manufacture defaults for them.
+  const records = (value: unknown) => Array.isArray(value) && value.every(
+    item => item !== null && typeof item === 'object' && !Array.isArray(item),
+  )
+  if (!p || typeof p.id !== 'string' || !p.id || typeof p.name !== 'string' ||
+      !p.bioinformatics || typeof p.bioinformatics !== 'object' || Array.isArray(p.bioinformatics) ||
+      !['equipment', 'consumables', 'personnel', 'facility', 'transport', 'qms'].every(key => records(p[key])) ||
+      !(records(p.pathogens) || typeof p.pathogenName === 'string') ||
+      !(records(p.sequencers) || (p.sequencer && typeof p.sequencer === 'object'))) {
+    throw new Error('Invalid project structure')
+  }
 
   // Migrate old single-pathogen fields to pathogens array
   if (!p.pathogens && p.pathogenName !== undefined) {
@@ -206,22 +224,25 @@ function migrateProject(raw: unknown): Project {
   if (typeof p.maintenancePct !== 'number') p.maintenancePct = 15
   if (typeof p.incidentalsPct !== 'number') p.incidentalsPct = 7
 
-  return p as unknown as Project
-}
-
-function loadSavedProjects(): Project[] {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY)
-    if (!raw) return []
-    const parsed = JSON.parse(raw) as unknown[]
-    return parsed.map(migrateProject)
-  } catch {
-    return []
+  const result = p as unknown as Project
+  if (!records(result.bioinformatics.cloudItems) || !records(result.bioinformatics.inhouseItems) ||
+      !records(result.fixedConsumables) ||
+      result.pathogens.some(ph => typeof ph.pathogenName !== 'string' || !Number.isFinite(ph.samplesPerYear)) ||
+      result.sequencers.some(s => typeof s.reagentKitName !== 'string' || !records(s.assignments)) ||
+      result.equipment.some(e => typeof e.name !== 'string')) {
+    throw new Error('Invalid project rows')
   }
+  return result
 }
 
-function persistProjects(projects: Project[]): void {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(projects))
+function readProjects(): Project[] {
+  const raw = localStorage.getItem(STORAGE_KEY)
+  if (raw === null) return []
+  return (JSON.parse(raw) as unknown[]).map(migrateProject)
+}
+
+function clearDraft() {
+  try { sessionStorage.removeItem(DRAFT_KEY) } catch { /* Storage disabled */ }
 }
 
 export let shareProjectLoaded = false
@@ -240,16 +261,60 @@ function loadInitialProject(): Project {
       } catch {
         decoded = JSON.parse(decodeURIComponent(escape(atob(match[1]))))
       }
+      const shared = migrateProject(decoded)
       shareProjectLoaded = true
-      return migrateProject(decoded)
+      return shared
     }
   } catch { /* malformed share URL — fall through */ }
+  try {
+    const draft = sessionStorage.getItem(DRAFT_KEY)
+    if (draft) return migrateProject(JSON.parse(draft))
+  } catch { /* Tab storage unavailable */ }
   return migrateProject(createDefaultProject())
 }
 
 export function ProjectProvider({ children }: { children: React.ReactNode }) {
   const [project, setProject] = useState<Project>(loadInitialProject)
-  const [savedProjects, setSavedProjects] = useState<Project[]>(loadSavedProjects)
+  const { t } = useTranslation()
+  const [savedProjects, setSavedProjects] = useState<Project[]>(() => {
+    try { return readProjects() } catch { return [] }
+  })
+  const [checkpoint, setCheckpoint] = useState<Project | null>(() => {
+    try { if (!shareProjectLoaded && sessionStorage.getItem(DRAFT_KEY)) return null } catch { /* unavailable */ }
+    return project
+  })
+  const [draft, setDraft] = useState<Project | null>(null)
+  const [saveFailed, setSaveFailed] = useState(false)
+  const dirty = project !== checkpoint
+  const draftReady = dirty && draft === project
+  const savedAt = savedProjects.find(p => p.id === project.id)?.savedAt
+
+  // A temporary tab copy survives reloads without overwriting a named checkpoint.
+  useEffect(() => {
+    if (!dirty) return
+    function writeDraft() {
+      try {
+        sessionStorage.setItem(DRAFT_KEY, JSON.stringify(project))
+        setDraft(project)
+      } catch { /* Keep the unload guard active when tab storage fails. */ }
+    }
+    const timer = window.setTimeout(writeDraft, 150)
+    window.addEventListener('pagehide', writeDraft)
+    return () => {
+      clearTimeout(timer)
+      window.removeEventListener('pagehide', writeDraft)
+    }
+  }, [dirty, project])
+
+  useEffect(() => {
+    if (!dirty) return
+    function warn(event: BeforeUnloadEvent) {
+      event.preventDefault()
+      event.returnValue = true
+    }
+    window.addEventListener('beforeunload', warn)
+    return () => window.removeEventListener('beforeunload', warn)
+  }, [dirty])
 
   useEffect(() => {
     if (shareProjectLoaded && window.location.hash.startsWith('#share=')) {
@@ -307,47 +372,74 @@ export function ProjectProvider({ children }: { children: React.ReactNode }) {
     })
   }, [getFilterKey])
 
-  const saveProject = useCallback(() => {
-    setSavedProjects(prev => {
-      const existing = prev.findIndex(p => p.id === project.id)
-      let next: Project[]
-      if (existing >= 0) {
-        next = [...prev]
-        next[existing] = project
-      } else {
-        next = [project, ...prev]
-      }
-      persistProjects(next)
-      return next
-    })
-  }, [project])
+  // Read again before writing so a stale tab cannot discard unrelated saves.
+  function persist(id: string, replacement?: Project) {
+    const next = readProjects().filter(p => p.id !== id)
+    if (replacement) next.unshift(replacement)
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
+    setSavedProjects(next)
+  }
 
-  const loadProject = useCallback((id: string) => {
-    setSavedProjects(prev => {
-      const found = prev.find(p => p.id === id)
-      if (found) setProject(migrateProject(found))
-      return prev
-    })
-  }, [])
+  function saveProject() {
+    try {
+      persist(project.id, { ...project, savedAt: Date.now() })
+    } catch {
+      setSaveFailed(true)
+      toast.error(t('save_failed'))
+      return
+    }
+    setCheckpoint(project)
+    setSaveFailed(false)
+    clearDraft()
+    toast.success(t('toast_project_saved'))
+  }
 
-  const loadProjectFromData = useCallback((data: unknown) => {
-    setProject(migrateProject(data))
-  }, [])
+  function replaceProject(next: Project, edited = false) {
+    if (dirty && !window.confirm(t('discard_changes'))) return false
+    clearDraft()
+    prevFilterKeyRef.current = getFilterKey(next)
+    setSaveFailed(false)
+    setCheckpoint(edited ? null : next)
+    setProject(next)
+    return true
+  }
 
-  const deleteProject = useCallback((id: string) => {
-    setSavedProjects(prev => {
-      const next = prev.filter(p => p.id !== id)
-      persistProjects(next)
-      return next
-    })
-  }, [])
+  function loadProject(id: string, duplicate = false) {
+    const found = savedProjects.find(p => p.id === id)
+    if (!found) return false
+    if (!duplicate) return replaceProject(found)
+    return replaceProject({
+      ...found, id: createDefaultProject().id, savedAt: undefined,
+      name: t('copy_name', { name: found.name || t('label_unnamed_project') }),
+    }, true)
+  }
 
-  const newProject = useCallback(() => {
-    setProject(migrateProject(createDefaultProject()))
-  }, [])
+  function loadProjectFromData(data: unknown) {
+    const incoming = migrateProject(data)
+    // An exported file may be an older version of an existing checkpoint.
+    if (savedProjects.some(saved => saved.id === incoming.id)) {
+      incoming.id = createDefaultProject().id
+      incoming.name = t('copy_name', { name: incoming.name || t('label_unnamed_project') })
+    }
+    delete incoming.savedAt
+    return replaceProject(incoming, true)
+  }
+
+  function deleteProject(id: string) {
+    if (!window.confirm(t('confirm_remove'))) return
+    try {
+      persist(id)
+    } catch {
+      toast.error(t('remove_failed'))
+    }
+  }
+
+  function newProject() {
+    return replaceProject(migrateProject(createDefaultProject()))
+  }
 
   return (
-    <ProjectContext.Provider value={{ project, updateProject, updateSequencer, costs, savedProjects, saveProject, loadProject, loadProjectFromData, deleteProject, newProject }}>
+    <ProjectContext.Provider value={{ project, updateProject, updateSequencer, costs, savedProjects, saveProject, loadProject, loadProjectFromData, deleteProject, newProject, dirty, draftReady, savedAt, saveFailed }}>
       {children}
     </ProjectContext.Provider>
   )
