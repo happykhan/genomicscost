@@ -24,6 +24,7 @@ export default function Home() {
         toast.error(t('toast_project_load_error'))
       }
     }
+    reader.onerror = () => toast.error(t('toast_project_load_error'))
     reader.readAsText(file)
     e.target.value = ''
   }
@@ -146,10 +147,10 @@ export default function Home() {
           {savedProjects.length > 1 && (
             <details className="mb-4 text-sm">
               <summary className="cursor-pointer font-medium">{t('compare')} (USD)</summary>
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto" role="region" aria-label={t('compare')} tabIndex={0}>
                 <table className="w-full text-right tabular-nums">
                   <thead><tr>
-                    <th className="text-left py-3">{t('home_load')}</th>
+                    <th className="text-left py-3">{t('field_project_name')}</th>
                     <th>{t('label_samples_per_yr')}</th>
                     <th>{t('label_cost_per_sample')}</th>
                     <th>{t('label_annual_total')}</th>
@@ -174,7 +175,7 @@ export default function Home() {
                 key={p.id}
                 className="card p-4 flex flex-wrap items-center justify-between gap-4 break-words"
               >
-                <div>
+                <div className="min-w-0 max-w-full">
                   <div className="font-medium text-sm" style={{ color: 'var(--gx-text)' }}>
                     {p.name || t('label_unnamed_project')}
                   </div>
@@ -183,12 +184,14 @@ export default function Home() {
                   </div>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <button className="px-3 py-1.5 rounded text-xs font-medium underline cursor-pointer"
+                  <button className="px-3 py-1.5 min-h-10 rounded text-xs font-medium underline cursor-pointer"
+                    aria-label={`${t('duplicate')}: ${p.name || t('label_unnamed_project')}`}
                     onClick={() => handleLoadProject(p.id, true)}>
                     {t('duplicate')}
                   </button>
                   <button
                     onClick={() => handleLoadProject(p.id)}
+                    aria-label={`${t('btn_open')}: ${p.name || t('label_unnamed_project')}`}
                     className="px-3 py-1.5 rounded text-xs font-medium"
                     style={{ background: 'var(--gx-accent)', color: 'var(--gx-bg)', border: 'none', cursor: 'pointer' }}
                   >
@@ -196,6 +199,7 @@ export default function Home() {
                   </button>
                   <button
                     onClick={() => deleteProject(p.id)}
+                    aria-label={`${t('btn_remove')}: ${p.name || t('label_unnamed_project')}`}
                     className="px-3 py-1.5 rounded text-xs font-medium"
                     style={{ background: 'var(--gx-bg-alt)', color: 'var(--gx-text-muted)', border: '1px solid var(--gx-border)', cursor: 'pointer' }}
                   >

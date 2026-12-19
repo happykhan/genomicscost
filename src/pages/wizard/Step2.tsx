@@ -290,7 +290,7 @@ function SequencerPanel({ index, sequencer, pathogens, canRemove }: SequencerPan
               border: '1px solid var(--gx-border)',
               borderRadius: 'var(--gx-radius)',
               boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
-              minWidth: 400,
+              width: '100%',
               maxWidth: 600,
               maxHeight: 260,
               overflowY: 'auto',
@@ -342,7 +342,7 @@ function SequencerPanel({ index, sequencer, pathogens, canRemove }: SequencerPan
       </div>
 
       {/* Platform tabs */}
-      <div className="flex gap-1 mb-6 p-1 rounded-lg w-fit" style={{ background: 'var(--gx-bg-alt)' }}>
+      <div className="flex flex-wrap gap-1 mb-6 p-1 rounded-lg w-fit max-w-full" style={{ background: 'var(--gx-bg-alt)' }}>
         {PLATFORM_IDS.map(pid => {
           const p = catalogue.platforms.find(pl => pl.id === pid)
           return (
@@ -368,6 +368,7 @@ function SequencerPanel({ index, sequencer, pathogens, canRemove }: SequencerPan
         <div>
           <label className={labelClass}>{t('field_reagent_kit')}</label>
           <select
+            aria-label={t('field_reagent_kit')}
             className={inputClass}
             value={sequencer.reagentKitName}
             onChange={e => handleKitChange(e.target.value)}
@@ -586,6 +587,7 @@ function SequencerPanel({ index, sequencer, pathogens, canRemove }: SequencerPan
               onFocus={e => e.target.select()}
               className={inputClass}
               value={sequencer.ontAvgReadLengthBp ?? ''}
+              aria-label={t('field_ont_avg_read_length')}
               min={100}
               step={100}
               placeholder={t('placeholder_ont_avg_read_length')}
@@ -827,6 +829,7 @@ function SequencerPanel({ index, sequencer, pathogens, canRemove }: SequencerPan
                 onFocus={e => e.target.select()}
                 className={inputClass}
                 value={sequencer.barcodePackCostUsd ?? ''}
+                aria-label={t('field_barcode_pack_cost')}
                 min={0}
                 step={1}
                 placeholder="0"
@@ -846,6 +849,7 @@ function SequencerPanel({ index, sequencer, pathogens, canRemove }: SequencerPan
                 onFocus={e => e.target.select()}
                 className={inputClass}
                 value={sequencer.barcodePacksPerRun ?? 1}
+                aria-label={t('field_barcode_packs_per_run')}
                 min={0}
                 step={0.1}
                 placeholder="1"

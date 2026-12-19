@@ -91,8 +91,9 @@ export default function Step1() {
       <div className="flex flex-col gap-5">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className={labelClass}>{t('field_project_name')}</label>
+            <label htmlFor="project-name" className={labelClass}>{t('field_project_name')}</label>
             <input
+              id="project-name"
               type="text"
               className={inputClass}
               value={project.name}
@@ -101,8 +102,9 @@ export default function Step1() {
             />
           </div>
           <div>
-            <label className={labelClass}>{t('field_country')}</label>
+            <label htmlFor="project-country" className={labelClass}>{t('field_country')}</label>
             <input
+              id="project-country"
               type="text"
               className={inputClass}
               value={project.country}
@@ -114,8 +116,9 @@ export default function Step1() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className={labelClass}>{t('field_year')}</label>
+            <label htmlFor="project-year" className={labelClass}>{t('field_year')}</label>
             <input
+              id="project-year"
               type="number"
               className={inputClass}
               value={project.year}

@@ -138,7 +138,7 @@ export default function Step8() {
       const maintenanceRate = (project.maintenancePct ?? 15) / 100
       for (const e of project.equipment) {
         const lifespan = Math.max(1, e.lifespanYears ?? 5)
-        const age = Math.max(0, Math.min(e.ageYears ?? 0, lifespan - 1))
+        const age = e.ageYears ?? 0
         const remainingLife = lifespan
         const totalCost = (e.unitCostUsd ?? 0) * (e.quantity ?? 1)
         const pctSeq = (e.pctSequencing ?? 100) / 100
@@ -273,7 +273,7 @@ export default function Step8() {
     ]
     for (const e of project.equipment) {
       const lifespan = Math.max(1, e.lifespanYears ?? 5)
-      const age = Math.max(0, Math.min(e.ageYears ?? 0, lifespan - 1))
+      const age = e.ageYears ?? 0
       const remainingLife = lifespan
       const totalCost = (e.unitCostUsd ?? 0) * (e.quantity ?? 1)
       const pctSeq = (e.pctSequencing ?? 100) / 100
@@ -426,6 +426,7 @@ export default function Step8() {
         toast.error(t('toast_project_load_error'))
       }
     }
+    reader.onerror = () => toast.error(t('toast_project_load_error'))
     reader.readAsText(file)
     e.target.value = ''
   }
@@ -441,6 +442,7 @@ export default function Step8() {
         <p className="mt-2 max-w-prose">{t('cost_basis')}</p>
         <p className="mt-2 max-w-prose">{t('cost_allocation')}</p>
       </details>
+      {project.importedFromWho && <p role="note" className="mb-4 text-sm max-w-prose">{t('workbook_rules')}</p>}
       {/* Screen header */}
       <div className="no-print">
         <div className="flex items-start justify-between mb-1 flex-wrap gap-3">

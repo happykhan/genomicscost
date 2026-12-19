@@ -321,7 +321,7 @@ export default function Step4() {
             </div>
             <div className="flex items-center gap-1">
               <label className="text-xs" style={{ color: 'var(--gx-text-muted)' }}>{t('col_age_yr')}</label>
-              <input type="number" onFocus={e => e.target.select()} value={item.ageYears ?? 0} min={0} max={item.lifespanYears ? item.lifespanYears - 1 : 29}
+              <input type="number" aria-label={t('col_age_yr')} onFocus={e => e.target.select()} value={item.ageYears ?? 0} min={0}
                 onChange={e => updateItem(item.idx, { ageYears: parseInt(e.target.value) || 0 })}
                 className={inputClass} style={{ width: 60, textAlign: 'center' }} />
             </div>
@@ -522,7 +522,7 @@ export default function Step4() {
                     </div>
                     <div className="flex flex-col gap-0.5">
                       <label className="text-xs" style={{ color: 'var(--gx-text-muted)' }}>{t('col_age_yr')}</label>
-                      <input type="number" onFocus={e => e.target.select()} value={item.ageYears ?? 0} min={0} max={(item.lifespanYears ?? 10) - 1} onChange={e => updateItem(item.idx, { ageYears: parseInt(e.target.value) || 0 })} className={inputClass} style={{ width: 70, textAlign: 'center' }} />
+                      <input type="number" aria-label={`${item.name}: ${t('col_age_yr')}`} onFocus={e => e.target.select()} value={item.ageYears ?? 0} min={0} onChange={e => updateItem(item.idx, { ageYears: parseInt(e.target.value) || 0 })} className={inputClass} style={{ width: 70, textAlign: 'center' }} />
                     </div>
                     <div className="flex flex-col gap-0.5">
                       <label className="text-xs" style={{ color: 'var(--gx-text-muted)' }}>{t('col_pct_seq')}</label>
@@ -648,7 +648,7 @@ export default function Step4() {
                   </td>
                   <td className="px-3 py-1.5" style={{ textAlign: 'center' }}>
                     {showFields
-                      ? <input type="number" onFocus={e => e.target.select()} value={item.ageYears ?? 0} min={0} max={(item.lifespanYears ?? 10) - 1} onChange={e => updateItem(item.idx, { ageYears: parseInt(e.target.value) || 0 })} className={inputClass} style={{ width: 55, textAlign: 'center' }} />
+                      ? <input type="number" aria-label={`${item.name}: ${t('col_age_yr')}`} onFocus={e => e.target.select()} value={item.ageYears ?? 0} min={0} onChange={e => updateItem(item.idx, { ageYears: parseInt(e.target.value) || 0 })} className={inputClass} style={{ width: 55, textAlign: 'center' }} />
                       : <span style={{ color: 'var(--gx-text-muted)' }}>—</span>}
                   </td>
                   <td className="px-3 py-1.5" style={{ textAlign: 'center' }}>

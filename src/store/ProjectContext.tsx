@@ -32,6 +32,17 @@ const ProjectContext = createContext<ProjectContextValue | null>(null)
 // ── Migration: handle old saved projects ────────────────────────────────────
 function migrateProject(raw: unknown): Project {
   const p = raw as Record<string, unknown>
+  // Reject unrelated files before migration can manufacture defaults for them.
+  const records = (value: unknown) => Array.isArray(value) && value.every(
+    item => item !== null && typeof item === 'object' && !Array.isArray(item),
+  )
+  if (!p || typeof p.id !== 'string' || !p.id || typeof p.name !== 'string' ||
+      !p.bioinformatics || typeof p.bioinformatics !== 'object' || Array.isArray(p.bioinformatics) ||
+      !['equipment', 'consumables', 'personnel', 'facility', 'transport', 'qms'].every(key => records(p[key])) ||
+      !(records(p.pathogens) || typeof p.pathogenName === 'string') ||
+      !(records(p.sequencers) || (p.sequencer && typeof p.sequencer === 'object'))) {
+    throw new Error('Invalid project structure')
+  }
 
   // Migrate old single-pathogen fields to pathogens array
   if (!p.pathogens && p.pathogenName !== undefined) {
@@ -213,7 +224,15 @@ function migrateProject(raw: unknown): Project {
   if (typeof p.maintenancePct !== 'number') p.maintenancePct = 15
   if (typeof p.incidentalsPct !== 'number') p.incidentalsPct = 7
 
-  return p as unknown as Project
+  const result = p as unknown as Project
+  if (!records(result.bioinformatics.cloudItems) || !records(result.bioinformatics.inhouseItems) ||
+      !records(result.fixedConsumables) ||
+      result.pathogens.some(ph => typeof ph.pathogenName !== 'string' || !Number.isFinite(ph.samplesPerYear)) ||
+      result.sequencers.some(s => typeof s.reagentKitName !== 'string' || !records(s.assignments)) ||
+      result.equipment.some(e => typeof e.name !== 'string')) {
+    throw new Error('Invalid project rows')
+  }
+  return result
 }
 
 function readProjects(): Project[] {
@@ -242,8 +261,9 @@ function loadInitialProject(): Project {
       } catch {
         decoded = JSON.parse(decodeURIComponent(escape(atob(match[1]))))
       }
+      const shared = migrateProject(decoded)
       shareProjectLoaded = true
-      return migrateProject(decoded)
+      return shared
     }
   } catch { /* malformed share URL — fall through */ }
   try {
@@ -395,7 +415,14 @@ export function ProjectProvider({ children }: { children: React.ReactNode }) {
   }
 
   function loadProjectFromData(data: unknown) {
-    return replaceProject(migrateProject(data), true)
+    const incoming = migrateProject(data)
+    // An exported file may be an older version of an existing checkpoint.
+    if (savedProjects.some(saved => saved.id === incoming.id)) {
+      incoming.id = createDefaultProject().id
+      incoming.name = t('copy_name', { name: incoming.name || t('label_unnamed_project') })
+    }
+    delete incoming.savedAt
+    return replaceProject(incoming, true)
   }
 
   function deleteProject(id: string) {

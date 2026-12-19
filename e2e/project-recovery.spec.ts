@@ -1,8 +1,10 @@
 import { test, expect, type Page } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 
-const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true }).first()
-const nameField = (page: Page) => page.getByPlaceholder('e.g. National Reference Lab')
+const button = (page: Page, name: string) => page.getByRole('button', {
+  name: ['Open', 'Duplicate', 'Remove'].includes(name) ? new RegExp(`^${name}: `) : name, exact: true,
+}).first()
+const nameField = (page: Page) => page.getByLabel('Project name', { exact: true })
 
 async function start(page: Page) {
   await page.goto('/')
@@ -86,11 +88,28 @@ test('duplicate creates an independent saved scenario for comparison', async ({ 
   await page.getByText('Compare saved estimates (USD)').click()
   await expect(page.locator('tbody tr')).toHaveCount(2)
   await expect(page.locator('tbody')).toContainText('Copy of Baseline')
+  const rows = page.locator('tbody tr')
+  expect(await rows.first().locator('td').allTextContents()).toEqual(await rows.last().locator('td').allTextContents())
   page.once('dialog', d => d.accept())
   await button(page, 'Remove').click()
   await expect(page.getByText('Compare saved estimates (USD)')).toHaveCount(0)
   await page.reload()
   await expect(page.getByText('Baseline', { exact: true })).toBeVisible()
+})
+
+test('unavailable session storage keeps edits in memory and protects against replacement', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'sessionStorage', { get() { throw new DOMException('Blocked', 'SecurityError') } })
+  })
+  await start(page)
+  await page.getByRole('link', { name: /Genomics Costing Tool/ }).first().click()
+  page.once('dialog', dialog => dialog.dismiss())
+  await button(page, 'Start new estimate').click()
+  await page.getByText('Resume draft: Baseline').click()
+  await expect(nameField(page)).toHaveValue('Baseline')
+  await expect(page.getByText('Unsaved changes')).toBeVisible()
+  await button(page, 'Save project').click()
+  await expect(page.getByText(/Last saved in this browser/)).toBeVisible()
 })
 
 test('a stale tab retains other saves and an unreadable archive is never overwritten', async ({ page, context }) => {
@@ -125,11 +144,11 @@ test('wizard provides checkpoints throughout and supports equipment and consumab
     await expect(button(page, 'Download project file')).toBeVisible()
     if (step === 2) {
       await button(page, 'ONT').click()
-      const kit = page.locator('select').first()
+      const kit = page.getByLabel('Reagent kit', { exact: true })
       const option = kit.locator('option').filter({ hasText: /MinION or GridION/i }).first()
       await kit.selectOption(await option.getAttribute('value') as string)
-      await page.getByPlaceholder('e.g. 5000').fill('5000')
-      const price = page.getByText('Barcode pack cost (USD)', { exact: true }).locator('..').getByRole('spinbutton')
+      await page.getByLabel('Average read length (bp)').fill('5000')
+      const price = page.getByLabel('Barcode pack cost (USD)')
       await price.fill('0')
       await price.blur()
       await price.click()

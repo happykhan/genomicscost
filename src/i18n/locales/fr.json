@@ -1,4 +1,5 @@
 {
+  "workbook_rules": "Vérifiez les hypothèses avant de comparer les totaux. L’application calcule les frais accessoires en pourcentage au lieu d’utiliser l’annexe 3 et inclut la formation dans la base des frais administratifs. Le classeur de l’OMS applique ces frais au personnel seul.",
   "cost_allocation": "Les frais accessoires s’appliquent aux réactifs et consommables, les frais administratifs au personnel et à la formation. Les coûts communs sont répartis à parts égales entre les étapes. Cette répartition peut différer du classeur de l’OMS.",
   "cost_basis": "Les coûts annuels incluent l’amortissement sur la durée de vie totale et la maintenance, au prorata de l’utilisation pour le séquençage. L’âge est indicatif. Les achats ponctuels sont présentés séparément.",
   "cost_method": "Comment les coûts sont-ils calculés ?",

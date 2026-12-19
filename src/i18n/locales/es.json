@@ -1,4 +1,5 @@
 {
+  "workbook_rules": "Revise los supuestos antes de comparar los totales. La aplicación calcula los imprevistos mediante un porcentaje en lugar del anexo 3 e incluye la formación en la base de los gastos administrativos. La hoja de la OMS aplica esos gastos solo al personal.",
   "cost_allocation": "Los gastos imprevistos se aplican a reactivos y consumibles, y los administrativos al personal y la formación. Los costos compartidos se reparten por igual entre las etapas. La distribución puede diferir de la hoja de la OMS.",
   "cost_basis": "Los costos anuales incluyen depreciación durante toda la vida útil y mantenimiento, ajustados al uso para secuenciación. La antigüedad es informativa. Las compras únicas se muestran por separado.",
   "cost_method": "¿Cómo se calculan los costos?",

@@ -1,4 +1,5 @@
 {
+  "workbook_rules": "Check the assumptions before comparing totals. The app calculates incidentals as a percentage instead of using Annex 3 and includes training in administrative overhead. The WHO workbook applies overhead to personnel alone.",
   "cost_allocation": "Incidentals apply to reagents and consumables. Administrative overhead applies to personnel and training. Shared costs are split equally across workflow steps. These allocations can differ from the WHO workbook.",
   "cost_basis": "Annual costs include depreciation over the full equipment lifespan and maintenance, adjusted for sequencing use. Equipment age is for reference. One-time purchases are shown separately.",
   "cost_method": "How are costs calculated?",
