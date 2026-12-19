@@ -1,0 +1,17 @@
+ID,Sheet,Visibility,Formulas,Financial,Arithmetic,Paired,Other sheets,Tables
+1,Cover,visible,31,0,0,0,Language,
+2,Data entry,visible,105,0,0,0,Annex1_Library Prep;Annex2_Equipment;Annex3_Reagents and Consumables;Annex4_Coverage Sample Calc;Data entry;Language,
+3,Reagents and consumables,visible,533,369,367,71,Annex1_Library Prep;Annex3_Reagents and Consumables;Data entry;Equipment;Language,
+4,Equipment,visible,1072,922,883,198,Annex2_Equipment;Data entry;Language;Reagents and consumables,
+5,Personnel and training,visible,120,100,100,8,Data entry;Language;Reagents and consumables,Table20:B4:F36;Table21:I4:I36
+6,Facility and transport,visible,88,49,49,7,Data entry;Language;Reagents and consumables,Table15:B6:C32;Table16:E24:I43;Table19:K24:K43
+7,Bioinformatics,visible,260,166,166,22,Data entry;Language;Reagents and consumables,
+8,Quality management,visible,71,50,50,9,Data entry;Language;Reagents and consumables,Table1:B4:H20;Table2:K4:K20
+9,Results - USD,visible,66,35,35,31,Annex1_Library Prep;Bioinformatics;Data entry;Equipment;Facility and transport;Language;Personnel and training;Quality management;Reagents and consumables,
+10,Results - local currency,visible,67,35,35,0,Annex1_Library Prep;Bioinformatics;Data entry;Equipment;Facility and transport;Language;Personnel and training;Quality management;Reagents and consumables,
+11,Annex1_Library Prep,hidden,447,2,2,0,Annex1_Library Prep;Annex4_Coverage Sample Calc;Data entry;Equipment;Language,
+12,Annex2_Equipment,hidden,71,0,0,0,Data entry;Language,
+13,Annex3_Reagents and Consumables,hidden,593,32,32,0,Annex2_Equipment;Annex3_Reagents and Consumables;Data entry;Language,
+14,Sheet1,hidden,1,0,0,0,,
+15,Annex4_Coverage Sample Calc,hidden,51,0,0,0,Annex1_Library Prep;Annex3_Reagents and Consumables;Data entry,
+16,Language,hidden,1005,0,0,0,Cover;Data entry,

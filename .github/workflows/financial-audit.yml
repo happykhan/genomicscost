@@ -1,0 +1,28 @@
+name: Financial evidence
+on:
+  pull_request:
+    branches: [fix/project-recovery, main]
+    paths: ['audit/**', 'docs/WHO_*', 'e2e/financial-audit.spec.ts', '.github/workflows/financial-audit.yml']
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: npm ci
+      - run: pip install openpyxl==3.1.5
+      - run: npm run lint
+      - run: WHO_OBSERVATIONS="$RUNNER_TEMP/observations.json" npm test
+      - run: python audit/matrix.py "$RUNNER_TEMP/observations.json"
+      - run: git diff --exit-code --stat -- docs/*.csv
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
