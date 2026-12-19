@@ -60,30 +60,50 @@ position and cell, for example `S09-D18`.
 | All formula cells in either workbook, counted once | 4,581 | 755 |
 | Financial rules and financial intermediates | 1,760 | 127 |
 | Workbook-side numeric checks, including zero-rate controls | 1,719 (97.67%) | 125 represented |
-| Independent expected value paired with observed app value | **346 (19.66%)** | **53 represented (41.73%)** |
+| Original baseline pairs | 346 (19.66%) | 53 represented (41.73%) |
+| Financial interpreter, including text, blanks and errors | 1,760 (100%) | 127 (100%) |
+| Paired in at least one case, including isolated and derived values | **1,713 (97.33%)** | **120 represented (94.49%)** |
 
-Of the 346 paired rows, 308 agree exactly, 10 differ only within tolerance
+Of the 346 original baseline pairs, 308 agree exactly, 10 differ only within tolerance
 and 28 differ materially. Sixty pairs have a zero expectation. The 28 cells
 include repeated totals and per-sample representations: 18 reflect documented
 policy or allocation differences and 10 include the overhead defect. They are
 not 28 independent bugs. No group is certified equivalent for arbitrary inputs.
-31 of 35 USD result cells have paired values. The remaining four are the
-two per-instrument subtotals and their per-sample versions (D06).
 
-**1,414 financial cells lack a paired comparison.** Of these, 1,412 are
-unverifiable as direct app matches and two are potential workbook defects.
-The matrix gives each address a reason and next check:
+The extended matrix keeps those pairs, adds 401 observations on the demo
+with FX 2 and 966 on a populated stress ledger with FX 2. It selects the
+first available probe, preferring a nonzero reference over zero. The cases
+must not be summed across rows. Of those 1,713 selected pairs, **1,480
+agree exactly, 52 within tolerance and 181 differ** (150 documented rule
+differences, 30 application defect effects and one suspected spreadsheet
+defect). Across every probe and baseline pair, 198 distinct addresses differ
+in at least one case. See [all 3,033 additional observations](WHO_PROBES.csv)
+for effects hidden by the selection, including populated-only differences.
 
-- 750 zero/inactive lines have no separate observation; exercise distinct
-  priced records to test those addresses.
-- 196 intermediates lack a unique observed app value, including unexposed
-  calculations and ambiguous labels. Use row IDs and intermediate tracing.
-- 37 equipment allocations, 32 Annex 3 entries and two nonzero instrument
-  subtotals use a different grouping. Resolve D01/D04/D06 before pairing.
-- 356 conversion cells have a blank base exchange rate. Zero controls give
-  no evidence of correct conversion. D08 tests a non-unit example.
-- 39 purchase flags were checked as text separately from numeric comparisons.
-  The two error cells are `Reagents and consumables!O27:O28`.
+All 35 USD and 35 local result cells have comparisons. Of 358 local formulas,
+353 are paired. `Evidence` identifies the method: these include isolated
+calculator runs, toggles, regrouped fields, 39 imported flags and 16 explicitly
+derived conversions or ratios. For example, local C6 uses USD shortfall times
+the imported rate because Step 8 lacks a local shortfall display. This is
+coverage of financial comparisons, not 1,713 independently displayed fields.
+
+**47 cells remain unpaired.** The matrix gives each address a disposition:
+
+- 28 Annex 3 K/L132:145 item amounts have no app item ledger. Fourteen $1
+  price changes independently move both columns and the workbook total,
+  leaving app incidentals unchanged (D01).
+- Six I:K113–114 initial and repeat expenditure splits have only combined
+  app totals. Compare row 115 or introduce separate reporting.
+- Nine cells (K/L/O25:26 in supplies and F/I/K68 in hardware) lose the entire
+  input record on import. Isolated edits verify the omission (D06).
+- Two inactive Annex 1 price constants K52 and K66 have no selected import.
+  Changing either by $1 has no annual effect. A different externally supplied
+  selection would be needed to check them.
+- Two supplies conversions O27:O28 return `#VALUE!` on headings (D08).
+
+The first three groups are classified as missing implementations. This
+describes the absent workbook breakdown or record, without assuming that
+every missing intermediate should become a new feature.
 
 The remaining 2,821 excluded formulas comprise 1,573 language/display
 dependencies, 1,180 lookup or quantity dependencies, 67 external quantity

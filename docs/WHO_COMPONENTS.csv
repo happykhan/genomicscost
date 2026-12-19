@@ -1,0 +1,367 @@
+Case,ID,App fields,Workbook,App,Delta
+trace-demo,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+trace-demo,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+trace-demo,S09-D14,bioinformatics,3339.85,3339.85,0.0
+trace-demo,S09-D15,personnel training adminCost,24800.0,25300,500.0
+trace-demo,S09-D16,facility transport,6990.0,6990,0.0
+trace-demo,S09-D17,qms,190.0,190,0.0
+trace-fractional,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+trace-fractional,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+trace-fractional,S09-D14,bioinformatics,3339.85,3339.85,0.0
+trace-fractional,S09-D15,personnel training adminCost,24800.0,25300,500.0
+trace-fractional,S09-D16,facility transport,6990.0,6990,0.0
+trace-fractional,S09-D17,qms,190.0,190,0.0
+trace-populated,S09-D12,sequencingReagents libraryPrep consumables incidentals,119674.18,114911.794,-4762.385999999999
+trace-populated,S09-D13,equipment,85035.19674375,85035.19674375,0.0
+trace-populated,S09-D14,bioinformatics,3529.575,3444.3750000000005,-85.19999999999936
+trace-populated,S09-D15,personnel training adminCost,93180.4,93680.4,500.0
+trace-populated,S09-D16,facility transport,1650.4,931,-719.4000000000001
+trace-populated,S09-D17,qms,3150.0,3150,0.0
+zero price,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+zero price,S09-D13,equipment,55673.71375,55673.713749999995,-7.275957614183426e-12
+zero price,S09-D14,bioinformatics,3339.85,3339.85,0.0
+zero price,S09-D15,personnel training adminCost,24800.0,25300,500.0
+zero price,S09-D16,facility transport,6990.0,6990,0.0
+zero price,S09-D17,qms,190.0,190,0.0
+missing price,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+missing price,S09-D13,equipment,55673.71375,55673.713749999995,-7.275957614183426e-12
+missing price,S09-D14,bioinformatics,3339.85,3339.85,0.0
+missing price,S09-D15,personnel training adminCost,24800.0,25300,500.0
+missing price,S09-D16,facility transport,6990.0,6990,0.0
+missing price,S09-D17,qms,190.0,190,0.0
+fractional price,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+fractional price,S09-D13,equipment,82898.7825,82898.78250000002,1.4551915228366852e-11
+fractional price,S09-D14,bioinformatics,3339.85,3339.85,0.0
+fractional price,S09-D15,personnel training adminCost,24800.0,25300,500.0
+fractional price,S09-D16,facility transport,6990.0,6990,0.0
+fractional price,S09-D17,qms,190.0,190,0.0
+"age past lifetime, annual only",S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+"age past lifetime, annual only",S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+"age past lifetime, annual only",S09-D14,bioinformatics,3339.85,3339.85,0.0
+"age past lifetime, annual only",S09-D15,personnel training adminCost,24800.0,25300,500.0
+"age past lifetime, annual only",S09-D16,facility transport,6990.0,6990,0.0
+"age past lifetime, annual only",S09-D17,qms,190.0,190,0.0
+life 4 years,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+life 4 years,S09-D13,equipment,95273.71375,95273.71375000002,2.9103830456733704e-11
+life 4 years,S09-D14,bioinformatics,3339.85,3339.85,0.0
+life 4 years,S09-D15,personnel training adminCost,24800.0,25300,500.0
+life 4 years,S09-D16,facility transport,6990.0,6990,0.0
+life 4 years,S09-D17,qms,190.0,190,0.0
+zero life IFERROR versus ten-year fallback,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+zero life IFERROR versus ten-year fallback,S09-D13,equipment,70523.71375,80423.71375000002,9900.00000000003
+zero life IFERROR versus ten-year fallback,S09-D14,bioinformatics,3339.85,3339.85,0.0
+zero life IFERROR versus ten-year fallback,S09-D15,personnel training adminCost,24800.0,25300,500.0
+zero life IFERROR versus ten-year fallback,S09-D16,facility transport,6990.0,6990,0.0
+zero life IFERROR versus ten-year fallback,S09-D17,qms,190.0,190,0.0
+zero allocation,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+zero allocation,S09-D13,equipment,55673.71375,55673.713749999995,-7.275957614183426e-12
+zero allocation,S09-D14,bioinformatics,3339.85,3339.85,0.0
+zero allocation,S09-D15,personnel training adminCost,24800.0,25300,500.0
+zero allocation,S09-D16,facility transport,6990.0,6990,0.0
+zero allocation,S09-D17,qms,190.0,190,0.0
+fractional allocation,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+fractional allocation,S09-D13,equipment,64747.80625,64657.963749999995,-89.84250000000611
+fractional allocation,S09-D14,bioinformatics,3339.85,3339.85,0.0
+fractional allocation,S09-D15,personnel training adminCost,24800.0,25300,500.0
+fractional allocation,S09-D16,facility transport,6990.0,6990,0.0
+fractional allocation,S09-D17,qms,190.0,190,0.0
+blank allocation,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+blank allocation,S09-D13,equipment,55673.71375,82898.71375000001,27225.000000000007
+blank allocation,S09-D14,bioinformatics,3339.85,3339.85,0.0
+blank allocation,S09-D15,personnel training adminCost,24800.0,25300,500.0
+blank allocation,S09-D16,facility transport,6990.0,6990,0.0
+blank allocation,S09-D17,qms,190.0,190,0.0
+"zero owned quantity, purchase flagged",S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+"zero owned quantity, purchase flagged",S09-D13,equipment,82419.0175,82898.71375000001,479.69625000000815
+"zero owned quantity, purchase flagged",S09-D14,bioinformatics,3339.85,3339.85,0.0
+"zero owned quantity, purchase flagged",S09-D15,personnel training adminCost,24800.0,25300,500.0
+"zero owned quantity, purchase flagged",S09-D16,facility transport,6990.0,6990,0.0
+"zero owned quantity, purchase flagged",S09-D17,qms,190.0,190,0.0
+zero overhead,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+zero overhead,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+zero overhead,S09-D14,bioinformatics,3339.85,3339.85,0.0
+zero overhead,S09-D15,personnel training adminCost,23000.0,23000,0.0
+zero overhead,S09-D16,facility transport,6990.0,6990,0.0
+zero overhead,S09-D17,qms,190.0,190,0.0
+20% overhead,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+20% overhead,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+20% overhead,S09-D14,bioinformatics,3339.85,3339.85,0.0
+20% overhead,S09-D15,personnel training adminCost,26600.0,27600,1000.0
+20% overhead,S09-D16,facility transport,6990.0,6990,0.0
+20% overhead,S09-D17,qms,190.0,190,0.0
+missing training,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+missing training,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+missing training,S09-D14,bioinformatics,3339.85,3339.85,0.0
+missing training,S09-D15,personnel training adminCost,19800.0,25300,5500.0
+missing training,S09-D16,facility transport,6990.0,6990,0.0
+missing training,S09-D17,qms,190.0,190,0.0
+explicit zero training,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+explicit zero training,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+explicit zero training,S09-D14,bioinformatics,3339.85,3339.85,0.0
+explicit zero training,S09-D15,personnel training adminCost,19800.0,19800,0.0
+explicit zero training,S09-D16,facility transport,6990.0,6990,0.0
+explicit zero training,S09-D17,qms,190.0,190,0.0
+extra fixed purchase at workbook row 25,S09-D12,sequencingReagents libraryPrep consumables incidentals,153153.896,150783.34712,-2370.5488800000167
+extra fixed purchase at workbook row 25,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+extra fixed purchase at workbook row 25,S09-D14,bioinformatics,3339.85,3339.85,0.0
+extra fixed purchase at workbook row 25,S09-D15,personnel training adminCost,24800.0,25300,500.0
+extra fixed purchase at workbook row 25,S09-D16,facility transport,6990.0,6990,0.0
+extra fixed purchase at workbook row 25,S09-D17,qms,190.0,190,0.0
+fractional salary share,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+fractional salary share,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+fractional salary share,S09-D14,bioinformatics,3339.85,3339.85,0.0
+fractional salary share,S09-D15,personnel training adminCost,24882.5,25465,582.5
+fractional salary share,S09-D16,facility transport,6990.0,6990,0.0
+fractional salary share,S09-D17,qms,190.0,190,0.0
+additional monthly line,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+additional monthly line,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+additional monthly line,S09-D14,bioinformatics,3339.85,3339.85,0.0
+additional monthly line,S09-D15,personnel training adminCost,24800.0,25300,500.0
+additional monthly line,S09-D16,facility transport,7230.0,6990,-240.0
+additional monthly line,S09-D17,qms,190.0,190,0.0
+zero facility share,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+zero facility share,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+zero facility share,S09-D14,bioinformatics,3339.85,3339.85,0.0
+zero facility share,S09-D15,personnel training adminCost,24800.0,25300,500.0
+zero facility share,S09-D16,facility transport,150.0,150,0.0
+zero facility share,S09-D17,qms,190.0,190,0.0
+transport 50%,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+transport 50%,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+transport 50%,S09-D14,bioinformatics,3339.85,3339.85,0.0
+transport 50%,S09-D15,personnel training adminCost,24800.0,25300,500.0
+transport 50%,S09-D16,facility transport,7340.0,7340,0.0
+transport 50%,S09-D17,qms,190.0,190,0.0
+unnamed transport,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+unnamed transport,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+unnamed transport,S09-D14,bioinformatics,3339.85,3339.85,0.0
+unnamed transport,S09-D15,personnel training adminCost,24800.0,25300,500.0
+unnamed transport,S09-D16,facility transport,6990.0,6840,-150.0
+unnamed transport,S09-D17,qms,190.0,190,0.0
+zero cloud denominator,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+zero cloud denominator,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+zero cloud denominator,S09-D14,bioinformatics,3183.6,3496.1,312.5
+zero cloud denominator,S09-D15,personnel training adminCost,24800.0,25300,500.0
+zero cloud denominator,S09-D16,facility transport,6990.0,6990,0.0
+zero cloud denominator,S09-D17,qms,190.0,190,0.0
+zero cloud numerator,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+zero cloud numerator,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+zero cloud numerator,S09-D14,bioinformatics,3183.6,3183.6,0.0
+zero cloud numerator,S09-D15,personnel training adminCost,24800.0,25300,500.0
+zero cloud numerator,S09-D16,facility transport,6990.0,6990,0.0
+zero cloud numerator,S09-D17,qms,190.0,190,0.0
+last hardware line,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+last hardware line,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+last hardware line,S09-D14,bioinformatics,3359.85,3339.85,-20.0
+last hardware line,S09-D15,personnel training adminCost,24800.0,25300,500.0
+last hardware line,S09-D16,facility transport,6990.0,6990,0.0
+last hardware line,S09-D17,qms,190.0,190,0.0
+zero quality share,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+zero quality share,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+zero quality share,S09-D14,bioinformatics,3339.85,3339.85,0.0
+zero quality share,S09-D15,personnel training adminCost,24800.0,25300,500.0
+zero quality share,S09-D16,facility transport,6990.0,6990,0.0
+zero quality share,S09-D17,qms,40.0,40,0.0
+blank hardware use,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+blank hardware use,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+blank hardware use,S09-D14,bioinformatics,1934.25,3339.85,1405.6
+blank hardware use,S09-D15,personnel training adminCost,24800.0,25300,500.0
+blank hardware use,S09-D16,facility transport,6990.0,6990,0.0
+blank hardware use,S09-D17,qms,190.0,190,0.0
+zero hardware life,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+zero hardware life,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+zero hardware life,S09-D14,bioinformatics,1934.25,3339.85,1405.6
+zero hardware life,S09-D15,personnel training adminCost,24800.0,25300,500.0
+zero hardware life,S09-D16,facility transport,6990.0,6990,0.0
+zero hardware life,S09-D17,qms,190.0,190,0.0
+combined asset changes,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+combined asset changes,S09-D13,equipment,62673.71375,62673.71374999999,-1.4551915228366852e-11
+combined asset changes,S09-D14,bioinformatics,3339.85,3339.85,0.0
+combined asset changes,S09-D15,personnel training adminCost,24800.0,25300,500.0
+combined asset changes,S09-D16,facility transport,6990.0,6990,0.0
+combined asset changes,S09-D17,qms,190.0,190,0.0
+isolated purchase 25,S09-D12,sequencingReagents libraryPrep consumables incidentals,153153.896,150783.34712,-2370.5488800000167
+isolated purchase 25,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+isolated purchase 25,S09-D14,bioinformatics,3339.85,3339.85,0.0
+isolated purchase 25,S09-D15,personnel training adminCost,24800.0,25300,500.0
+isolated purchase 25,S09-D16,facility transport,6990.0,6990,0.0
+isolated purchase 25,S09-D17,qms,190.0,190,0.0
+isolated purchase 26,S09-D12,sequencingReagents libraryPrep consumables incidentals,153153.896,150783.34712,-2370.5488800000167
+isolated purchase 26,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+isolated purchase 26,S09-D14,bioinformatics,3339.85,3339.85,0.0
+isolated purchase 26,S09-D15,personnel training adminCost,24800.0,25300,500.0
+isolated purchase 26,S09-D16,facility transport,6990.0,6990,0.0
+isolated purchase 26,S09-D17,qms,190.0,190,0.0
+isolated monthly 22,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+isolated monthly 22,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+isolated monthly 22,S09-D14,bioinformatics,3339.85,3339.85,0.0
+isolated monthly 22,S09-D15,personnel training adminCost,24800.0,25300,500.0
+isolated monthly 22,S09-D16,facility transport,7230.0,6990,-240.0
+isolated monthly 22,S09-D17,qms,190.0,190,0.0
+isolated monthly 23,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+isolated monthly 23,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+isolated monthly 23,S09-D14,bioinformatics,3339.85,3339.85,0.0
+isolated monthly 23,S09-D15,personnel training adminCost,24800.0,25300,500.0
+isolated monthly 23,S09-D16,facility transport,7230.0,6990,-240.0
+isolated monthly 23,S09-D17,qms,190.0,190,0.0
+isolated monthly 24,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+isolated monthly 24,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+isolated monthly 24,S09-D14,bioinformatics,3339.85,3339.85,0.0
+isolated monthly 24,S09-D15,personnel training adminCost,24800.0,25300,500.0
+isolated monthly 24,S09-D16,facility transport,7230.0,6990,-240.0
+isolated monthly 24,S09-D17,qms,190.0,190,0.0
+isolated monthly 25,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+isolated monthly 25,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+isolated monthly 25,S09-D14,bioinformatics,3339.85,3339.85,0.0
+isolated monthly 25,S09-D15,personnel training adminCost,24800.0,25300,500.0
+isolated monthly 25,S09-D16,facility transport,7230.0,6990,-240.0
+isolated monthly 25,S09-D17,qms,190.0,190,0.0
+isolated monthly 26,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+isolated monthly 26,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+isolated monthly 26,S09-D14,bioinformatics,3339.85,3339.85,0.0
+isolated monthly 26,S09-D15,personnel training adminCost,24800.0,25300,500.0
+isolated monthly 26,S09-D16,facility transport,7230.0,6990,-240.0
+isolated monthly 26,S09-D17,qms,190.0,190,0.0
+isolated monthly 27,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+isolated monthly 27,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+isolated monthly 27,S09-D14,bioinformatics,3339.85,3339.85,0.0
+isolated monthly 27,S09-D15,personnel training adminCost,24800.0,25300,500.0
+isolated monthly 27,S09-D16,facility transport,7230.0,6990,-240.0
+isolated monthly 27,S09-D17,qms,190.0,190,0.0
+isolated monthly 28,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+isolated monthly 28,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+isolated monthly 28,S09-D14,bioinformatics,3339.85,3339.85,0.0
+isolated monthly 28,S09-D15,personnel training adminCost,24800.0,25300,500.0
+isolated monthly 28,S09-D16,facility transport,7230.0,6990,-240.0
+isolated monthly 28,S09-D17,qms,190.0,190,0.0
+isolated monthly 29,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+isolated monthly 29,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+isolated monthly 29,S09-D14,bioinformatics,3339.85,3339.85,0.0
+isolated monthly 29,S09-D15,personnel training adminCost,24800.0,25300,500.0
+isolated monthly 29,S09-D16,facility transport,7230.0,6990,-240.0
+isolated monthly 29,S09-D17,qms,190.0,190,0.0
+isolated monthly 30,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+isolated monthly 30,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+isolated monthly 30,S09-D14,bioinformatics,3339.85,3339.85,0.0
+isolated monthly 30,S09-D15,personnel training adminCost,24800.0,25300,500.0
+isolated monthly 30,S09-D16,facility transport,7230.0,6990,-240.0
+isolated monthly 30,S09-D17,qms,190.0,190,0.0
+isolated monthly 31,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+isolated monthly 31,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+isolated monthly 31,S09-D14,bioinformatics,3339.85,3339.85,0.0
+isolated monthly 31,S09-D15,personnel training adminCost,24800.0,25300,500.0
+isolated monthly 31,S09-D16,facility transport,7230.0,6990,-240.0
+isolated monthly 31,S09-D17,qms,190.0,190,0.0
+isolated monthly 32,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+isolated monthly 32,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+isolated monthly 32,S09-D14,bioinformatics,3339.85,3339.85,0.0
+isolated monthly 32,S09-D15,personnel training adminCost,24800.0,25300,500.0
+isolated monthly 32,S09-D16,facility transport,7230.0,6990,-240.0
+isolated monthly 32,S09-D17,qms,190.0,190,0.0
+isolated hardware 68,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+isolated hardware 68,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+isolated hardware 68,S09-D14,bioinformatics,3359.85,3339.85,-20.0
+isolated hardware 68,S09-D15,personnel training adminCost,24800.0,25300,500.0
+isolated hardware 68,S09-D16,facility transport,6990.0,6990,0.0
+isolated hardware 68,S09-D17,qms,190.0,190,0.0
+Annex 3 price +1 row 132,S09-D12,sequencingReagents libraryPrep consumables incidentals,153055.896,150783.34712,-2272.5488800000167
+Annex 3 price +1 row 132,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+Annex 3 price +1 row 132,S09-D14,bioinformatics,3339.85,3339.85,0.0
+Annex 3 price +1 row 132,S09-D15,personnel training adminCost,24800.0,25300,500.0
+Annex 3 price +1 row 132,S09-D16,facility transport,6990.0,6990,0.0
+Annex 3 price +1 row 132,S09-D17,qms,190.0,190,0.0
+Annex 3 price +1 row 133,S09-D12,sequencingReagents libraryPrep consumables incidentals,153091.896,150783.34712,-2308.5488800000167
+Annex 3 price +1 row 133,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+Annex 3 price +1 row 133,S09-D14,bioinformatics,3339.85,3339.85,0.0
+Annex 3 price +1 row 133,S09-D15,personnel training adminCost,24800.0,25300,500.0
+Annex 3 price +1 row 133,S09-D16,facility transport,6990.0,6990,0.0
+Annex 3 price +1 row 133,S09-D17,qms,190.0,190,0.0
+Annex 3 price +1 row 134,S09-D12,sequencingReagents libraryPrep consumables incidentals,153063.896,150783.34712,-2280.5488800000167
+Annex 3 price +1 row 134,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+Annex 3 price +1 row 134,S09-D14,bioinformatics,3339.85,3339.85,0.0
+Annex 3 price +1 row 134,S09-D15,personnel training adminCost,24800.0,25300,500.0
+Annex 3 price +1 row 134,S09-D16,facility transport,6990.0,6990,0.0
+Annex 3 price +1 row 134,S09-D17,qms,190.0,190,0.0
+Annex 3 price +1 row 135,S09-D12,sequencingReagents libraryPrep consumables incidentals,153058.896,150783.34712,-2275.5488800000167
+Annex 3 price +1 row 135,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+Annex 3 price +1 row 135,S09-D14,bioinformatics,3339.85,3339.85,0.0
+Annex 3 price +1 row 135,S09-D15,personnel training adminCost,24800.0,25300,500.0
+Annex 3 price +1 row 135,S09-D16,facility transport,6990.0,6990,0.0
+Annex 3 price +1 row 135,S09-D17,qms,190.0,190,0.0
+Annex 3 price +1 row 136,S09-D12,sequencingReagents libraryPrep consumables incidentals,153055.896,150783.34712,-2272.5488800000167
+Annex 3 price +1 row 136,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+Annex 3 price +1 row 136,S09-D14,bioinformatics,3339.85,3339.85,0.0
+Annex 3 price +1 row 136,S09-D15,personnel training adminCost,24800.0,25300,500.0
+Annex 3 price +1 row 136,S09-D16,facility transport,6990.0,6990,0.0
+Annex 3 price +1 row 136,S09-D17,qms,190.0,190,0.0
+Annex 3 price +1 row 137,S09-D12,sequencingReagents libraryPrep consumables incidentals,153055.896,150783.34712,-2272.5488800000167
+Annex 3 price +1 row 137,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+Annex 3 price +1 row 137,S09-D14,bioinformatics,3339.85,3339.85,0.0
+Annex 3 price +1 row 137,S09-D15,personnel training adminCost,24800.0,25300,500.0
+Annex 3 price +1 row 137,S09-D16,facility transport,6990.0,6990,0.0
+Annex 3 price +1 row 137,S09-D17,qms,190.0,190,0.0
+Annex 3 price +1 row 138,S09-D12,sequencingReagents libraryPrep consumables incidentals,153055.896,150783.34712,-2272.5488800000167
+Annex 3 price +1 row 138,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+Annex 3 price +1 row 138,S09-D14,bioinformatics,3339.85,3339.85,0.0
+Annex 3 price +1 row 138,S09-D15,personnel training adminCost,24800.0,25300,500.0
+Annex 3 price +1 row 138,S09-D16,facility transport,6990.0,6990,0.0
+Annex 3 price +1 row 138,S09-D17,qms,190.0,190,0.0
+Annex 3 price +1 row 139,S09-D12,sequencingReagents libraryPrep consumables incidentals,153055.896,150783.34712,-2272.5488800000167
+Annex 3 price +1 row 139,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+Annex 3 price +1 row 139,S09-D14,bioinformatics,3339.85,3339.85,0.0
+Annex 3 price +1 row 139,S09-D15,personnel training adminCost,24800.0,25300,500.0
+Annex 3 price +1 row 139,S09-D16,facility transport,6990.0,6990,0.0
+Annex 3 price +1 row 139,S09-D17,qms,190.0,190,0.0
+Annex 3 price +1 row 140,S09-D12,sequencingReagents libraryPrep consumables incidentals,153084.896,150783.34712,-2301.5488800000167
+Annex 3 price +1 row 140,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+Annex 3 price +1 row 140,S09-D14,bioinformatics,3339.85,3339.85,0.0
+Annex 3 price +1 row 140,S09-D15,personnel training adminCost,24800.0,25300,500.0
+Annex 3 price +1 row 140,S09-D16,facility transport,6990.0,6990,0.0
+Annex 3 price +1 row 140,S09-D17,qms,190.0,190,0.0
+Annex 3 price +1 row 141,S09-D12,sequencingReagents libraryPrep consumables incidentals,153093.896,150783.34712,-2310.5488800000167
+Annex 3 price +1 row 141,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+Annex 3 price +1 row 141,S09-D14,bioinformatics,3339.85,3339.85,0.0
+Annex 3 price +1 row 141,S09-D15,personnel training adminCost,24800.0,25300,500.0
+Annex 3 price +1 row 141,S09-D16,facility transport,6990.0,6990,0.0
+Annex 3 price +1 row 141,S09-D17,qms,190.0,190,0.0
+Annex 3 price +1 row 142,S09-D12,sequencingReagents libraryPrep consumables incidentals,153059.896,150783.34712,-2276.5488800000167
+Annex 3 price +1 row 142,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+Annex 3 price +1 row 142,S09-D14,bioinformatics,3339.85,3339.85,0.0
+Annex 3 price +1 row 142,S09-D15,personnel training adminCost,24800.0,25300,500.0
+Annex 3 price +1 row 142,S09-D16,facility transport,6990.0,6990,0.0
+Annex 3 price +1 row 142,S09-D17,qms,190.0,190,0.0
+Annex 3 price +1 row 143,S09-D12,sequencingReagents libraryPrep consumables incidentals,153059.896,150783.34712,-2276.5488800000167
+Annex 3 price +1 row 143,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+Annex 3 price +1 row 143,S09-D14,bioinformatics,3339.85,3339.85,0.0
+Annex 3 price +1 row 143,S09-D15,personnel training adminCost,24800.0,25300,500.0
+Annex 3 price +1 row 143,S09-D16,facility transport,6990.0,6990,0.0
+Annex 3 price +1 row 143,S09-D17,qms,190.0,190,0.0
+Annex 3 price +1 row 144,S09-D12,sequencingReagents libraryPrep consumables incidentals,153057.896,150783.34712,-2274.5488800000167
+Annex 3 price +1 row 144,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+Annex 3 price +1 row 144,S09-D14,bioinformatics,3339.85,3339.85,0.0
+Annex 3 price +1 row 144,S09-D15,personnel training adminCost,24800.0,25300,500.0
+Annex 3 price +1 row 144,S09-D16,facility transport,6990.0,6990,0.0
+Annex 3 price +1 row 144,S09-D17,qms,190.0,190,0.0
+Annex 3 price +1 row 145,S09-D12,sequencingReagents libraryPrep consumables incidentals,153063.896,150783.34712,-2280.5488800000167
+Annex 3 price +1 row 145,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+Annex 3 price +1 row 145,S09-D14,bioinformatics,3339.85,3339.85,0.0
+Annex 3 price +1 row 145,S09-D15,personnel training adminCost,24800.0,25300,500.0
+Annex 3 price +1 row 145,S09-D16,facility transport,6990.0,6990,0.0
+Annex 3 price +1 row 145,S09-D17,qms,190.0,190,0.0
+inactive price +1 row 52,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+inactive price +1 row 52,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+inactive price +1 row 52,S09-D14,bioinformatics,3339.85,3339.85,0.0
+inactive price +1 row 52,S09-D15,personnel training adminCost,24800.0,25300,500.0
+inactive price +1 row 52,S09-D16,facility transport,6990.0,6990,0.0
+inactive price +1 row 52,S09-D17,qms,190.0,190,0.0
+inactive price +1 row 66,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+inactive price +1 row 66,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+inactive price +1 row 66,S09-D14,bioinformatics,3339.85,3339.85,0.0
+inactive price +1 row 66,S09-D15,personnel training adminCost,24800.0,25300,500.0
+inactive price +1 row 66,S09-D16,facility transport,6990.0,6990,0.0
+inactive price +1 row 66,S09-D17,qms,190.0,190,0.0
+baseline,S09-D12,sequencingReagents libraryPrep consumables incidentals,153053.896,150783.34712,-2270.5488800000167
+baseline,S09-D13,equipment,82898.71375,82898.71375000001,1.4551915228366852e-11
+baseline,S09-D14,bioinformatics,3339.85,3339.85,0.0
+baseline,S09-D15,personnel training adminCost,24800.0,25300,500.0
+baseline,S09-D16,facility transport,6990.0,6990,0.0
+baseline,S09-D17,qms,190.0,190,0.0

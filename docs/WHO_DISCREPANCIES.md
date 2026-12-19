@@ -119,8 +119,8 @@ In the stress suite, add one priced record to each editable range:
 
 | Workbook record | Lost amount | Evidence |
 |---|---:|---|
-| Reagents I25=1, J25=100 | 100 before incidentals | J110 includes K25. The import loop ends at row 24; K26 has the same risk |
-| Facility B22 labelled, C22=100/month | 240 annual | G7 sums to C32; importer stops at row 21; demo allocation is 20% |
+| Reagents rows 25 and 26 individually, quantity 1, price 100 | 100 each before incidentals | J110 and K110 include K25 and K26 respectively. The import loop ends at row 24 |
+| Facility rows 22 through 32 individually, labelled, 100/month | 240 annual each | G7 sums to C32; importer stops at row 21; demo allocation is 20% |
 | Bioinformatics A68 labelled, C68=100, D68=1, E68=1, G68=5 | 20 annual | I70 includes I68; importer ends at row 67 |
 | Transport E25 cleared, G25 and H25 retained | 150 annual | Workbook SUMPRODUCT includes the record, importer requires label |
 
@@ -168,3 +168,33 @@ fresh Excel runs, non-unit FX, other workbook languages, sparse named lines,
 unmatched allocations and non-default pricing. No estimate of total risk
 across projects is supportable from one edited fixture. Re-test each case
 after approved changes; retain the signed differences until then.
+
+## D10 · P1 · Supplement flags and subgroup reconciliation
+
+In `trace-populated`, each of rows 7:14 and 17:24 carries $408 and two
+financial allocation flags (B and C). The workbook gives $204 per selected
+step. `parseGctWorkbook` assigns all 16 supplements to a single step
+(`src/utils/importGct.ts:583`). The first selected step receives zero in
+each isolated app run. This shifts $3,264 away from each of the two
+selected steps, $6,528 in total, with no annual impact. Preserve the flags
+or document the override. High confidence for this constructed case.
+
+In the original demo, J111/K111 allocate common charges with repeat-adjusted
+weights. The app splits fixed consumables by raw volume. Isolating only
+common costs moves $287.17 from the first subgroup to the second. The app
+also pools $6,141 of supplements, moving 300/800 × $6,141 = $2,302.875 to
+the second subgroup. Subgroup incidentals differ by +$1,407.18 and
+−$3,677.73. The resulting J115/K115 supply gaps are −$1,182.86 and
+−$1,087.68 at display precision, summing before rounding to −$2,270.54888.
+This pairing assumes the demo's one-to-one assignment. Confirm allocation
+policy before comparing more complex projects.
+
+## Combined stress reconciliation
+
+The [component table](WHO_COMPONENTS.csv) shows the populated case annual
+gap of **−$5,066.986**: supplies −$4,762.386 (including $145.10 omitted
+purchases), hardware −$85.20, personnel +$500 and facility −$719.40.
+Equipment and quality agree. Workbook $306,219.75174375; app $301,152.76574375.
+At FX 143.5 on the original demo, workbook C7 exceeds D18 by
+68,295,757.6875 local units. Step 8 reports 38,673,524.209845 against
+D18 of 38,927,597.974125. These are synthetic sensitivity checks.

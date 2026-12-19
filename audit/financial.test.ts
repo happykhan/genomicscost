@@ -54,6 +54,8 @@ it('checks source totals and separates establishment and annual gaps', () => {
     }
     writeFileSync(process.env.WHO_OBSERVATIONS, JSON.stringify({
       c, equipment, personnel, fixedConsumables, qms, facility, transport, bioinformatics, margins,
+      cases: cases.map(([label, edits, component, referenceDelta, gap]) =>
+        ({label, edits, component, referenceDelta, gap})),
     }))
   }
 })

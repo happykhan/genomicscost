@@ -11,6 +11,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 import openpyxl
+from extend import annotate, extend
 from openpyxl.formula.tokenizer import Tokenizer
 from openpyxl.formula.translate import Translator
 
@@ -368,7 +369,8 @@ def signature(cell, formula):
         if token.subtype == "RANGE":
             if "!" in v:
                 links.update(
-                    name for name in names
+                    name
+                    for name in names
                     if re.search(r"(?<![\w])'?" + re.escape(name) + r"'?!", v)
                 )
             v = Translator.translate_range(v, 20000 - cell.row, 800 - cell.column)
@@ -667,9 +669,13 @@ assert sum(s[5] for s in sheets) == len(expected)
 assert sum(s[6] for s in sheets) == len(actual)
 assert counts["potential spreadsheet defect"] == 2
 assert counts["documented intentional difference"] + counts["application defect"] == 28
+probes, recalculated, cases = extend(rows, books, cache, obs, write, near)
+annotate(rows, probes, recalculated, cases)
+for sheet in sheets:
+    sheet.append(sum(r[3] == sheet[1] and r[12] is not None for r in rows))
 write(
     "WHO_FORMULA_MATRIX.csv",
-    "ID|Group|Scope|Sheet|Cell|Formula|Other sheets|App source|Rule|Units|Case|Expected|Actual|Delta|Absolute|Percent|Tolerance|Evidence|Classification|Severity|Explanation|Action|Test|Numeric cache|Cache type",
+    "ID|Group|Scope|Sheet|Cell|Formula|Other sheets|App source|Rule|Units|Case|Expected|Actual|Delta|Absolute|Percent|Tolerance|Evidence|Classification|Severity|Explanation|Action|Test|Numeric cache|Cache type|Recomputed demo|Recomputed FX 143.5|Recomputed populated FX 2",
     rows,
 )
 write(
@@ -679,7 +685,7 @@ write(
 )
 write(
     "WHO_SHEETS.csv",
-    "ID|Sheet|Visibility|Formulas|Financial|Arithmetic|Paired|Other sheets|Tables",
+    "ID|Sheet|Visibility|Formulas|Financial|Baseline arithmetic|Baseline paired|Other sheets|Tables|All scenarios paired",
     sheets,
 )
 for path in FILES:
@@ -708,5 +714,5 @@ print(
 print(counts, {k: len(v) for k, v in groups.items()})
 print("Cached errors", Counter((i + 1, e) for i, k, e in errors))
 for r in rows:
-    if r[13] is not None and not near(r[12], r[11]):
+    if r[10] == "demo" and r[13] is not None and not near(r[12], r[11]):
         print(r[0], r[11], r[12], r[13])
