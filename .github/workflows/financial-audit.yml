@@ -7,7 +7,8 @@ permissions:
   contents: read
 jobs:
   reconcile:
-    runs-on: ubuntu-latest
+    # Playwright 1.59.1 has no Ubuntu 26.04 dependency manifest.
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
