@@ -2,7 +2,6 @@ import { useNavigate } from 'react-router-dom'
 import CostSummary from './CostSummary'
 import { useProject } from '../store/ProjectContext'
 import { useTranslation } from 'react-i18next'
-import toast from 'react-hot-toast'
 
 interface WizardShellProps {
   step: number
@@ -17,14 +16,9 @@ function MobileCostPerSample() {
 export default function WizardShell({ step, children }: WizardShellProps) {
   const navigate = useNavigate()
   const { t } = useTranslation()
-  const { project, saveProject } = useProject()
+  const { project, saveProject, dirty, draftReady, savedAt, saveFailed } = useProject()
   const canBack = step > 1
   const canNext = step < 8
-
-  function handleSave() {
-    saveProject()
-    toast.success(t('toast_project_saved'))
-  }
 
   function handleDownloadProject() {
     const filename = `${(project.name || 'genomics-cost').replace(/\s+/g, '-')}-project.json`
@@ -47,7 +41,17 @@ export default function WizardShell({ step, children }: WizardShellProps) {
           {children}
 
           {/* Navigation buttons */}
-          <div className="flex justify-between items-center mt-8 pt-4" style={{ borderTop: '1px solid var(--gx-border)' }}>
+          {saveFailed && (
+            <p role="alert" className="mt-4 text-sm font-medium">
+              {t('save_failed')}{' '}
+              <button className="underline cursor-pointer" onClick={handleDownloadProject}>{t('btn_download_project')}</button>
+            </p>
+          )}
+          <div aria-live="polite" className="mt-4 text-sm text-center" style={{ color: 'var(--gx-text-muted)' }}>
+            {dirty && <p>{t(draftReady ? 'draft_ready' : 'unsaved')}</p>}
+            {savedAt && <p>{t('last_saved', { time: new Date(savedAt).toLocaleString() })}</p>}
+          </div>
+          <div className="flex flex-wrap gap-2 justify-between items-center mt-3 pt-4" style={{ borderTop: '1px solid var(--gx-border)' }}>
             <button
               onClick={() => navigate(`/wizard/${step - 1}`)}
               disabled={!canBack}
@@ -64,9 +68,9 @@ export default function WizardShell({ step, children }: WizardShellProps) {
             </button>
 
             {/* Save controls — visible on every step */}
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center justify-center gap-2 max-sm:order-first max-sm:w-full">
               <button
-                onClick={handleSave}
+                onClick={saveProject}
                 className="px-3 py-1.5 rounded text-xs font-medium"
                 style={{
                   background: 'var(--gx-bg-alt)',

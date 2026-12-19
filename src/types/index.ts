@@ -219,6 +219,7 @@ export interface TransportItem {
 }
 
 export interface Project {
+  savedAt?: number
   importedFromWho?: boolean
   id: string
   name: string

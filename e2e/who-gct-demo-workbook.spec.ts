@@ -123,7 +123,7 @@ test.describe('WHO GCT demo workbook - share URL', () => {
 
     // Navigate to share URL — app should load project and auto-redirect to /wizard/8
     await page.goto('about:blank')
-    await page.goto(`http://localhost:5173/#share=${encoded}`)
+    await page.goto(`/#share=${encoded}`)
     await page.waitForTimeout(1000)
 
     await expect(page).toHaveURL('/wizard/8')
@@ -156,7 +156,7 @@ test.describe('WHO GCT demo workbook - share URL', () => {
     }, JSON.stringify(DEMO_PROJECT))
 
     await page.goto('about:blank')
-    await page.goto(`http://localhost:5173/#share=${encoded}`)
+    await page.goto(`/#share=${encoded}`)
     await page.waitForTimeout(1000)
 
     await expect(page).toHaveURL('/wizard/8')
@@ -184,7 +184,7 @@ test.describe('WHO GCT demo workbook - share URL', () => {
     }, JSON.stringify(DEMO_PROJECT))
 
     await page.goto('about:blank')
-    await page.goto(`http://localhost:5173/#share=${encoded}`)
+    await page.goto(`/#share=${encoded}`)
     await page.waitForTimeout(1000)
 
     await expect(page).toHaveURL('/wizard/8')

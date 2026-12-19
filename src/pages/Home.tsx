@@ -3,10 +3,11 @@ import { useProject } from '../store/ProjectContext'
 import { useTranslation } from 'react-i18next'
 import toast from 'react-hot-toast'
 import { parseGctWorkbook } from '../utils/importGct'
+import { calculateCosts } from '../lib/calculations'
 
 export default function Home() {
   const navigate = useNavigate()
-  const { savedProjects, loadProject, loadProjectFromData, deleteProject, newProject } = useProject()
+  const { savedProjects, loadProject, loadProjectFromData, deleteProject, newProject, project, dirty } = useProject()
   const { t } = useTranslation()
 
   function handleLoadFile(e: React.ChangeEvent<HTMLInputElement>) {
@@ -16,7 +17,7 @@ export default function Home() {
     reader.onload = ev => {
       try {
         const raw = JSON.parse(ev.target?.result as string)
-        loadProjectFromData(raw)
+        if (!loadProjectFromData(raw)) return
         toast.success(t('toast_project_loaded', { name: raw.name || 'project' }))
         navigate('/wizard/1')
       } catch {
@@ -37,7 +38,7 @@ export default function Home() {
       const imported = parseGctWorkbook(wb)
       const fieldCount = (imported as Record<string, unknown>)._importedFieldCount ?? 0
       delete (imported as Record<string, unknown>)._importedFieldCount
-      loadProjectFromData(imported)
+      if (!loadProjectFromData(imported)) return
       toast.success(t('toast_excel_imported', { count: fieldCount }))
       navigate('/wizard/1')
     } catch (err) {
@@ -59,13 +60,11 @@ export default function Home() {
   ]
 
   function handleNewProject() {
-    newProject()
-    navigate('/wizard/1')
+    if (newProject()) navigate('/wizard/1')
   }
 
-  function handleLoadProject(id: string) {
-    loadProject(id)
-    navigate('/wizard/1')
+  function handleLoadProject(id: string, duplicate = false) {
+    if (loadProject(id, duplicate)) navigate('/wizard/1')
   }
 
   return (
@@ -81,6 +80,11 @@ export default function Home() {
         <p className="text-sm mb-8 max-w-xl mx-auto" style={{ color: 'var(--gx-text-muted)' }}>
           {t('home_based_on')}
         </p>
+        {dirty && (
+          <button className="mb-5 underline cursor-pointer break-all" onClick={() => navigate('/wizard/1')}>
+            {t('resume_draft')}: {project.name || t('label_unnamed_project')}
+          </button>
+        )}
         <div className="flex justify-center gap-3 flex-wrap">
           <button
             onClick={handleNewProject}
@@ -139,11 +143,36 @@ export default function Home() {
           <h2 className="text-sm uppercase tracking-wider mb-4 font-semibold" style={{ color: 'var(--gx-text-muted)' }}>
             {t('home_load')}
           </h2>
+          {savedProjects.length > 1 && (
+            <details className="mb-4 text-sm">
+              <summary className="cursor-pointer font-medium">{t('compare')} (USD)</summary>
+              <div className="overflow-x-auto">
+                <table className="w-full text-right tabular-nums">
+                  <thead><tr>
+                    <th className="text-left py-3">{t('home_load')}</th>
+                    <th>{t('label_samples_per_yr')}</th>
+                    <th>{t('label_cost_per_sample')}</th>
+                    <th>{t('label_annual_total')}</th>
+                    <th>{t('label_establishment')}</th>
+                  </tr></thead>
+                  <tbody>{savedProjects.map(p => {
+                    const costs = calculateCosts(p)
+                    return <tr key={p.id} style={{ borderTop: '1px solid var(--gx-border)' }}>
+                      <th className="text-left py-2 break-words max-w-48">{p.name || t('label_unnamed_project')}</th>
+                      <td>{p.pathogens.reduce((n, ph) => n + ph.samplesPerYear, 0)}</td>
+                      {[costs.costPerSample, costs.total, costs.establishmentCost].map((amount, i) =>
+                        <td className="pl-3" key={i}>{amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>)}
+                    </tr>
+                  })}</tbody>
+                </table>
+              </div>
+            </details>
+          )}
           <div className="flex flex-col gap-2">
             {savedProjects.map(p => (
               <div
                 key={p.id}
-                className="card p-4 flex items-center justify-between gap-4"
+                className="card p-4 flex flex-wrap items-center justify-between gap-4 break-words"
               >
                 <div>
                   <div className="font-medium text-sm" style={{ color: 'var(--gx-text)' }}>
@@ -153,7 +182,11 @@ export default function Home() {
                     {p.country || t('label_no_country')} · {p.pathogens.map(ph => ph.pathogenName).filter(Boolean).join(', ') || t('label_no_pathogen')} · {p.pathogens.reduce((sum, ph) => sum + ph.samplesPerYear, 0)} {t('label_samples_per_yr')} · {p.year}
                   </div>
                 </div>
-                <div className="flex gap-2 flex-shrink-0">
+                <div className="flex flex-wrap gap-2">
+                  <button className="px-3 py-1.5 rounded text-xs font-medium underline cursor-pointer"
+                    onClick={() => handleLoadProject(p.id, true)}>
+                    {t('duplicate')}
+                  </button>
                   <button
                     onClick={() => handleLoadProject(p.id)}
                     className="px-3 py-1.5 rounded text-xs font-medium"

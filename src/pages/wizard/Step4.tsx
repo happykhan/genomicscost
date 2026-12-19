@@ -405,7 +405,7 @@ export default function Step4() {
     <div>
       <h2 className="text-xl font-semibold mb-1" style={{ color: 'var(--gx-text)' }}>{t('step4_title')}</h2>
       <p className="text-sm mb-6" style={{ color: 'var(--gx-text-muted)' }}>
-        {t('step4_desc')}
+        {t('step4_desc', { rate: project.maintenancePct ?? 15 })}
       </p>
 
       {/* A. Sequencing Instruments */}
